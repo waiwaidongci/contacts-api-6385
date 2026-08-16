@@ -42,8 +42,5 @@ func UnmarshalTags(raw string) ([]string, error) {
 	if err := json.Unmarshal([]byte(raw), &tags); err != nil {
 		return nil, err
 	}
-	if tags == nil {
-		return []string{}, nil
-	}
 	return tags, nil
 }
