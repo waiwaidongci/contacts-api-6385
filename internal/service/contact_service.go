@@ -121,6 +121,8 @@ func (s *contactService) Delete(ctx context.Context, id int64) error {
 }
 
 func (s *contactService) List(ctx context.Context, filter repository.ContactFilter) ([]model.Contact, int64, error) {
+	filter.Search = strings.TrimSpace(filter.Search)
+	filter.Tag = strings.TrimSpace(filter.Tag)
 	return s.repo.List(ctx, filter)
 }
 
