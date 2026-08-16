@@ -91,8 +91,11 @@ func (r *contactRepository) Create(ctx context.Context, contact *model.Contact) 
 func (r *contactRepository) GetByID(ctx context.Context, id int64) (*model.Contact, error) {
 	row := r.db.QueryRowContext(ctx, fmt.Sprintf(`SELECT %s FROM contacts WHERE id = ?`, contactColumns), id)
 	contact, err := scanContact(row)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil, ErrNotFound
+	}
 	if err != nil {
-		return nil, fmt.Errorf("select contact: %v", err)
+		return nil, fmt.Errorf("select contact: %w", err)
 	}
 	return contact, nil
 }

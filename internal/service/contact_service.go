@@ -88,7 +88,7 @@ func (s *contactService) GetByID(ctx context.Context, id int64) (*model.Contact,
 func (s *contactService) Update(ctx context.Context, id int64, input ContactInput) (*model.Contact, error) {
 	existing, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		return nil, fmt.Errorf("load contact for update: %v", err)
+		return nil, err
 	}
 
 	normalized, err := normalizeAndValidate(input, true)
