@@ -167,7 +167,7 @@ func parsePositiveInt(raw string, fallback int) int {
 
 func writeServiceError(c *gin.Context, err error) {
 	switch {
-	case errors.Is(err, repository.ErrNotFound):
+	case err == repository.ErrNotFound:
 		writeError(c, http.StatusNotFound, "contact not found", err)
 	case errors.Is(err, service.ErrInvalidName),
 		errors.Is(err, service.ErrInvalidPhone),
