@@ -51,16 +51,15 @@ func (r *contactRepository) Create(ctx context.Context, contact *model.Contact) 
 		return fmt.Errorf("marshal tags: %w", err)
 	}
 
-	contact.CreatedAt = time.Now().UTC()
-	contact.UpdatedAt = contact.CreatedAt
-
+	now := time.Now().UTC()
 	if contact.LastContactedAt == nil {
-		now := contact.CreatedAt
 		contact.LastContactedAt = &now
 	} else {
 		last := contact.LastContactedAt.UTC()
 		contact.LastContactedAt = &last
 	}
+	contact.CreatedAt = time.Now().UTC()
+	contact.UpdatedAt = contact.CreatedAt
 
 	result, err := r.db.ExecContext(ctx, `
 		INSERT INTO contacts

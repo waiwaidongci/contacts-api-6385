@@ -172,9 +172,6 @@ func normalizeTags(tags []string) []string {
 		seen[value] = struct{}{}
 		normalized = append(normalized, value)
 	}
-	if len(normalized) == 0 {
-		return []string{}
-	}
 	return normalized
 }
 
