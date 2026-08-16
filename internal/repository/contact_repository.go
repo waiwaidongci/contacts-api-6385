@@ -172,7 +172,7 @@ func (r *contactRepository) List(ctx context.Context, filter ContactFilter) ([]m
 	}
 
 	limit := filter.Size
-	offset := filter.Page * filter.Size
+	offset := (filter.Page - 1) * filter.Size
 	query := fmt.Sprintf(`SELECT %s FROM contacts%s %s LIMIT ? OFFSET ?`, contactColumns, where, order)
 	listArgs := append(append([]any{}, args...), limit, offset)
 

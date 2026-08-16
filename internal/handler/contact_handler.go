@@ -99,7 +99,7 @@ func (h *ContactHandler) Delete(c *gin.Context) {
 
 // List handles GET /contacts.
 func (h *ContactHandler) List(c *gin.Context) {
-	page := parsePositiveInt(c.Query("page"), 0)
+	page := parsePositiveInt(c.Query("page"), 1)
 	pageSize := parsePositiveInt(c.Query("page_size"), 20)
 	if pageSize > 100 {
 		pageSize = 100
